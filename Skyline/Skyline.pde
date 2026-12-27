@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Random;
 
-final String GENERATOR_VERSION = "0.5.1";
+final String GENERATOR_VERSION = "0.6.0";
 
 String configPath;
 JSONObject config;

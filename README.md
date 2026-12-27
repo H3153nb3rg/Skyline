@@ -32,7 +32,7 @@ Print files need more memory than previews. If the sketch reports too little mem
 | R | reload the config after editing it |
 | O | open another config or a sidecar |
 
-Exports go to `Skyline/output/`, favorites to `Skyline/output/gemerkt/`. Existing files are never overwritten.
+Exports go to `Skyline/output/`, favorites to `Skyline/output/favorites/`. Existing files are never overwritten.
 
 ## Config
 
@@ -51,7 +51,7 @@ The parameters are in `Skyline/data/config.json`. Omitted values fall back to de
 | `city.width_range`, `height_range` | building width and height as a fraction of the format, `[min, max]` |
 | `hero.type` | hero building: `auto`, `none`, `tv_tower`, `ring_tower`, `setback_tower` |
 | `hero.height` | height of the hero building as a fraction of the image height |
-| `look.palette` | `auto`, `dessau`, `petrol`, `terrakotta`, `nacht`, `signalrot`, `salbei`, `nordsee`, `ocker`, `sorbet`, `abendrot`, `waldnacht` |
+| `look.palette` | `auto`, `dessau`, `petrol`, `terracotta`, `night`, `signal_red`, `sage`, `north_sea`, `ochre`, `sorbet`, `sunset`, `forest_night` |
 | `look.light` | light direction: `auto`, `left`, `right` |
 | `look.haze`, `vignette` | strength of the haze and of the edge tint (0 to 1) |
 | `texture.type`, `grain_mm`, `strength` | `linen`, `paper` or `none`, grain size in mm, strength (0 to 0.5) |

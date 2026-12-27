@@ -28,13 +28,13 @@ final String[] FORMATS = { "tiff", "png" };
 final float MM_PER_INCH = 25.4f;
 
 String savePreview(String folder) {
-  return export(folder, "vorschau", renderCity(city, config, 2), 2 * MM_PER_INCH, new String[] { "png" });
+  return export(folder, "preview", renderCity(city, config, 2), 2 * MM_PER_INCH, new String[] { "png" });
 }
 
 // The whole image at print resolution.
 String savePrint(String folder) {
   float dpi = config.getJSONObject("print").getFloat("dpi");
-  return export(folder, "druck", renderCity(city, config, dpi / MM_PER_INCH), dpi, printFormats());
+  return export(folder, "print", renderCity(city, config, dpi / MM_PER_INCH), dpi, printFormats());
 }
 
 // Actual-size crop of the print file, for example for an A4 sheet.
@@ -48,7 +48,7 @@ String saveProof(String folder) {
   // Centred on the main axis, with buildings, sky and some water.
   int x = constrain(round(city.axis * pxPerMm) - w / 2, 0, full.width - w);
   int y = constrain(round(city.horizon * pxPerMm) - round(h * 0.82f), 0, full.height - h);
-  return export(folder, "probe", full.get(x, y, w, h), dpi, printFormats());
+  return export(folder, "proof", full.get(x, y, w, h), dpi, printFormats());
 }
 
 String[] printFormats() {

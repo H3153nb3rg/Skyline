@@ -103,7 +103,11 @@ void mousePressed() {
 }
 
 String favoritesFolder() {
-  return sketchPath("output/gemerkt");
+  File folder = new File(sketchPath("output/favorites"));
+  // Versions before 0.6 used a German folder name.
+  File old = new File(sketchPath("output/gemerkt"));
+  if (old.isDirectory() && !folder.exists()) old.renameTo(folder);
+  return folder.getPath();
 }
 
 // Saves the current config as a favorite, with all choices resolved.
@@ -116,7 +120,7 @@ String saveFavorite(String folder) {
   if (!dir.isDirectory() && !dir.mkdirs()) return "Cannot write to folder: " + folder;
   JSONObject entry = new JSONObject();
   entry.setString("generator", GENERATOR_VERSION);
-  entry.setString("kind", "gemerkt");
+  entry.setString("kind", "favorite");
   entry.setJSONObject("config", c);
   String name = freeName(dir, "skyline_" + c.getInt("seed") + "_" + c.getJSONObject("look").getString("palette"));
   boolean saved = saveJSONObject(entry, new File(dir, name + ".json").getAbsolutePath());

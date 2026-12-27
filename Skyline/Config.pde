@@ -4,6 +4,18 @@ final String[] PROFILES = { "auto", "peak", "valley", "rising", "flat" };
 final String[] HEROES = { "auto", "none", "tv_tower", "ring_tower", "setback_tower" };
 final String[] DISCS = { "auto", "none", "on" };
 
+// German palette names from versions before 0.6, so that older sidecars still open.
+final String[][] OLD_PALETTES = {
+  { "terrakotta", "terracotta" },
+  { "nacht", "night" },
+  { "signalrot", "signal_red" },
+  { "salbei", "sage" },
+  { "nordsee", "north_sea" },
+  { "ocker", "ochre" },
+  { "abendrot", "sunset" },
+  { "waldnacht", "forest_night" }
+};
+
 JSONObject defaultConfig() {
   return parseJSONObject("{"
     + "\"schema\": 1, \"seed\": 48213,"
@@ -34,6 +46,10 @@ JSONObject readConfig(String path) {
   }
   JSONObject result = defaultConfig();
   merge(result, user, "");
+  JSONObject look = result.getJSONObject("look");
+  for (String[] names : OLD_PALETTES) {
+    if (names[0].equals(look.getString("palette"))) look.setString("palette", names[1]);
+  }
   validate(result);
   return result;
 }
