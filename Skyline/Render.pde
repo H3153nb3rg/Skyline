@@ -219,7 +219,7 @@ void drawBuilding(PGraphics g, Building b, float ground, color tone, color detai
     box(g, w * 0.48f, w * 0.52f, 0, h);
     facade(g, b, 0, w, 0, h * 0.45f, detail);
   } else {
-    throw new RuntimeException("Unbekannter Bauwerkstyp: " + b.type);
+    throw new RuntimeException("Unknown building type: " + b.type);
   }
   g.popMatrix();
 }

@@ -13,8 +13,6 @@ Every image is defined by a JSON config and a seed. Each export comes with a JSO
 
 Print files need more memory than previews. If the sketch reports too little memory, raise the maximum memory in the Processing preferences to 2048 MB. Exporting a video requires [ffmpeg](https://ffmpeg.org) on the system path. Without it, the sketch saves the individual frames.
 
-On-screen messages are in German.
-
 ## Keys
 
 | Key | Action |

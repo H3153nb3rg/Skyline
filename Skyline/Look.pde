@@ -73,7 +73,7 @@ Palette palette(String name) {
     p.accents = new color[] { #E9B44C, #C75B39, #6FA08B, #EDE0C2, #0F2421, #8E9E6B };
     p.bars = new color[] { #E9B44C, #6FA08B, #C75B39, #EDE0C2 };
   } else {
-    throw new RuntimeException("Unbekannte Palette: " + name);
+    throw new RuntimeException("Unknown palette: " + name);
   }
   return p;
 }

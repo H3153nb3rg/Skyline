@@ -110,17 +110,17 @@ String favoritesFolder() {
 String saveFavorite(String folder) {
   JSONObject c = resolvedConfig();
   for (JSONObject f : loadFavorites(folder)) {
-    if (sameConfig(f, c)) return "Schon gemerkt";
+    if (sameConfig(f, c)) return "Already a favorite";
   }
   File dir = new File(folder);
-  if (!dir.isDirectory() && !dir.mkdirs()) return "Ordner nicht beschreibbar: " + folder;
+  if (!dir.isDirectory() && !dir.mkdirs()) return "Cannot write to folder: " + folder;
   JSONObject entry = new JSONObject();
   entry.setString("generator", GENERATOR_VERSION);
   entry.setString("kind", "gemerkt");
   entry.setJSONObject("config", c);
   String name = freeName(dir, "skyline_" + c.getInt("seed") + "_" + c.getJSONObject("look").getString("palette"));
   boolean saved = saveJSONObject(entry, new File(dir, name + ".json").getAbsolutePath());
-  return saved ? "Gemerkt: " + name : "Merken fehlgeschlagen";
+  return saved ? "Favorite saved: " + name : "Could not save the favorite";
 }
 
 ArrayList<JSONObject> loadFavorites(String folder) {
@@ -133,7 +133,7 @@ ArrayList<JSONObject> loadFavorites(String folder) {
     try {
       result.add(readConfig(f.getAbsolutePath()));
     } catch (RuntimeException e) {
-      println("Übersprungen: " + f.getName() + ", " + e.getMessage());
+      println("Skipped: " + f.getName() + ", " + e.getMessage());
     }
   }
   return result;
@@ -161,7 +161,7 @@ void openFavorites() {
   }
   ArrayList<JSONObject> found = loadFavorites(favoritesFolder());
   if (found.isEmpty()) {
-    status = "Noch nichts gemerkt. M merkt sich das aktuelle Bild.";
+    status = "No favorites yet. Press M to save the current image.";
     return;
   }
   sheet = new Sheet(found, true);
@@ -169,5 +169,5 @@ void openFavorites() {
 }
 
 String favoritesStatus() {
-  return sheet.configs.size() + " gemerkte Bilder, Seite " + (sheet.page + 1) + " von " + sheet.pages();
+  return "Favorites: " + sheet.configs.size() + ", page " + (sheet.page + 1) + " of " + sheet.pages();
 }

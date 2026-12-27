@@ -52,9 +52,9 @@ class GrowthShow {
         writeFrame();
       }
     } catch (IOException e) {
-      show.stop("Export fehlgeschlagen: " + e.getMessage());
+      show.stop("Export failed: " + e.getMessage());
     } catch (RuntimeException e) {
-      show.stop("Export fehlgeschlagen: " + e.getMessage());
+      show.stop("Export failed: " + e.getMessage());
     }
   }
 
@@ -67,7 +67,7 @@ class GrowthShow {
     setProgress(stage, t);
     float scale = min((width - 40) / stage.pageW, (height - 68) / stage.pageH) * pixelDensity;
     preview = renderCity(stage, config, scale);
-    status = "Beliebige Taste beendet die Animation";
+    status = "Press any key to stop the animation";
   }
 
   private void writeFrame() throws IOException {
@@ -76,7 +76,7 @@ class GrowthShow {
       base = freeName(dir, "skyline_" + config.getInt("seed") + "_film");
       frameDir = new File(dir, base);
       if (!frameDir.isDirectory() && !frameDir.mkdirs()) {
-        throw new IOException("Ordner nicht beschreibbar: " + folder);
+        throw new IOException("Cannot write to folder: " + folder);
       }
     }
     setProgress(stage, index / (float) (frames - 1));
@@ -85,7 +85,7 @@ class GrowthShow {
     preview = frame.get();
     preview.resize(0, (height - 68) * pixelDensity);
     index++;
-    status = "Film: Bild " + index + " von " + frames + ", beliebige Taste bricht ab";
+    status = "Film: frame " + index + " of " + frames + ", press any key to cancel";
     if (index == frames) {
       boolean video = encode();
       JSONArray files = new JSONArray();
@@ -94,8 +94,8 @@ class GrowthShow {
       if (video) entry.setString("sha256", sha256(new File(folder, base + ".mp4")));
       files.append(entry);
       writeSidecar(new File(folder), base, "film", frame.width, frame.height, 0, files);
-      stop(video ? "Gespeichert in output: " + base + ".mp4"
-        : "Einzelbilder in output/" + base + ". Für ein Video ffmpeg installieren.");
+      stop(video ? "Saved in output: " + base + ".mp4"
+        : "Frames saved in output/" + base + ". Install ffmpeg to get a video.");
     }
   }
 
@@ -124,10 +124,10 @@ class GrowthShow {
       return false;
     }
     try {
-      if (process.waitFor() != 0) throw new IOException("ffmpeg meldet einen Fehler, siehe Konsole");
+      if (process.waitFor() != 0) throw new IOException("ffmpeg reported an error, see console");
     } catch (InterruptedException e) {
       process.destroy();
-      throw new IOException("ffmpeg unterbrochen");
+      throw new IOException("ffmpeg was interrupted");
     }
     return true;
   }

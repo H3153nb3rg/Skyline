@@ -15,7 +15,7 @@ JSONObject defaultConfig() {
     + "\"look\": { \"palette\": \"auto\", \"light\": \"auto\", \"haze\": 0.6, \"vignette\": 0.8 },"
     + "\"texture\": { \"type\": \"linen\", \"grain_mm\": 0.35, \"strength\": 0.09 },"
     + "\"label\": { \"show\": false, \"text\": \"auto\" },"
-    + "\"animation\": { \"seconds\": 12, \"hold_seconds\": 3, \"fps\": 30, \"height_px\": 1920 }"
+    + "\"animation\": { \"seconds\": 18, \"hold_seconds\": 3, \"fps\": 30, \"height_px\": 1920 }"
     + "}");
 }
 
@@ -26,7 +26,7 @@ JSONObject copyOf(JSONObject source) {
 JSONObject readConfig(String path) {
   JSONObject user = loadJSONObject(path);
   if (user == null) {
-    throw new RuntimeException("Datei nicht lesbar: " + path);
+    throw new RuntimeException("Cannot read file: " + path);
   }
   // A sidecar holds the complete config under "config".
   if (user.hasKey("config")) {
@@ -43,12 +43,12 @@ void merge(JSONObject target, JSONObject source, String prefix) {
   for (Object k : source.keys()) {
     String name = (String) k;
     if (!target.hasKey(name)) {
-      throw new RuntimeException("Unbekannter Parameter \"" + prefix + name + "\"");
+      throw new RuntimeException("Unknown parameter \"" + prefix + name + "\"");
     }
     Object value = source.get(name);
     if (target.get(name) instanceof JSONObject) {
       if (!(value instanceof JSONObject)) {
-        throw new RuntimeException("\"" + prefix + name + "\" muss ein Objekt { } sein");
+        throw new RuntimeException("\"" + prefix + name + "\" must be an object { }");
       }
       merge(target.getJSONObject(name), (JSONObject) value, prefix + name + ".");
     } else if (value instanceof JSONArray) {
@@ -62,14 +62,14 @@ void merge(JSONObject target, JSONObject source, String prefix) {
     } else if (value instanceof Number) {
       target.setDouble(name, ((Number) value).doubleValue());
     } else {
-      throw new RuntimeException("Ungültiger Wert für \"" + prefix + name + "\"");
+      throw new RuntimeException("Invalid value for \"" + prefix + name + "\"");
     }
   }
 }
 
 void validate(JSONObject c) {
   if (c.getInt("schema") != 1) {
-    throw new RuntimeException("Nur schema 1 wird unterstützt");
+    throw new RuntimeException("Only schema 1 is supported");
   }
   c.getInt("seed");
   checkRange(c, "print", "width_mm", 50, 2000);
@@ -77,16 +77,16 @@ void validate(JSONObject c) {
   checkRange(c, "print", "dpi", 72, 1440);
   JSONArray formats = c.getJSONObject("print").getJSONArray("formats");
   if (formats.size() == 0) {
-    throw new RuntimeException("print.formats braucht mindestens ein Format");
+    throw new RuntimeException("print.formats needs at least one format");
   }
   for (int i = 0; i < formats.size(); i++) {
     if (!formats.getString(i).equals("tiff") && !formats.getString(i).equals("png")) {
-      throw new RuntimeException("print.formats kennt nur: " + join(FORMATS, ", "));
+      throw new RuntimeException("print.formats supports only: " + join(FORMATS, ", "));
     }
   }
   JSONArray proof = c.getJSONObject("print").getJSONArray("proof_mm");
   if (proof.size() != 2 || proof.getFloat(0) < 10 || proof.getFloat(1) < 10) {
-    throw new RuntimeException("print.proof_mm braucht [Breite, Höhe], je mindestens 10");
+    throw new RuntimeException("print.proof_mm needs [width, height], each at least 10");
   }
   checkRange(c, "composition", "horizon", 0.5f, 0.95f);
   checkRange(c, "composition", "axis", 0.15f, 0.85f);
@@ -116,14 +116,14 @@ void validate(JSONObject c) {
 void checkRange(JSONObject c, String group, String name, float lo, float hi) {
   float v = c.getJSONObject(group).getFloat(name);
   if (v < lo || v > hi) {
-    throw new RuntimeException(group + "." + name + " muss zwischen " + lo + " und " + hi + " liegen");
+    throw new RuntimeException(group + "." + name + " must be between " + lo + " and " + hi);
   }
 }
 
 void checkPair(JSONObject c, String group, String name, float lo, float hi) {
   JSONArray a = c.getJSONObject(group).getJSONArray(name);
   if (a.size() != 2 || a.getFloat(0) > a.getFloat(1) || a.getFloat(0) < lo || a.getFloat(1) > hi) {
-    throw new RuntimeException(group + "." + name + " braucht [min, max] zwischen " + lo + " und " + hi);
+    throw new RuntimeException(group + "." + name + " needs [min, max] between " + lo + " and " + hi);
   }
 }
 
@@ -132,5 +132,5 @@ void checkOption(JSONObject c, String group, String name, String[] options) {
   for (String o : options) {
     if (o.equals(v)) return;
   }
-  throw new RuntimeException(group + "." + name + " muss eines sein von: " + join(options, ", "));
+  throw new RuntimeException(group + "." + name + " must be one of: " + join(options, ", "));
 }

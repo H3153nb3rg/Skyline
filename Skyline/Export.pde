@@ -62,7 +62,7 @@ String[] printFormats() {
 String export(String folder, String kind, PImage image, float dpi, String[] formats) {
   File dir = new File(folder);
   if (!dir.isDirectory() && !dir.mkdirs()) {
-    throw new RuntimeException("Ordner nicht beschreibbar: " + folder);
+    throw new RuntimeException("Cannot write to folder: " + folder);
   }
   String base = freeName(dir, "skyline_" + config.getInt("seed") + "_"
     + round(city.pageW) + "x" + round(city.pageH) + "mm_" + kind);
@@ -98,7 +98,7 @@ void writeSidecar(File dir, String base, String kind, int w, int h, float dpi, J
   sidecar.setJSONArray("files", files);
   sidecar.setJSONObject("config", resolvedConfig());
   if (!saveJSONObject(sidecar, new File(dir, base + ".json").getAbsolutePath())) {
-    throw new RuntimeException("Sidecar nicht geschrieben");
+    throw new RuntimeException("Could not write the sidecar");
   }
 }
 
@@ -169,7 +169,7 @@ void writePng(BufferedImage image, File file, float dpi) throws IOException {
 void write(ImageWriter writer, IIOImage image, ImageWriteParam param, File file) throws IOException {
   ImageOutputStream out = ImageIO.createImageOutputStream(file);
   if (out == null) {
-    throw new IOException("Datei nicht beschreibbar: " + file);
+    throw new IOException("Cannot write file: " + file);
   }
   try {
     writer.setOutput(out);

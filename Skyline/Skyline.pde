@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Random;
 
-final String GENERATOR_VERSION = "0.5.0";
+final String GENERATOR_VERSION = "0.5.1";
 
 String configPath;
 JSONObject config;
@@ -50,7 +50,7 @@ void draw() {
       runExport();
       noLoop();
     } else {
-      status = "Export läuft ...";
+      status = "Exporting ...";
     }
     exportAnnounced = !exportAnnounced;
   }
@@ -76,14 +76,14 @@ void keyPressed() {
   if (pendingExport != 0) return;
   if (show != null) {
     // Any key ends the running animation or film export.
-    show.stop("Abgebrochen");
+    show.stop("Stopped");
     redraw();
     return;
   }
   if (key == 'r' || key == 'R') {
     loadConfig(configPath);
   } else if (key == 'o' || key == 'O') {
-    selectInput("Config oder Sidecar öffnen", "configSelected");
+    selectInput("Open a config or sidecar", "configSelected");
   } else if (city == null) {
     return;
   } else if (key == ' ') {
@@ -98,7 +98,7 @@ void keyPressed() {
   } else if (key == 'v' || key == 'V') {
     openFavorites();
   } else if (key == 'm' || key == 'M') {
-    status = sheet == null ? saveFavorite(favoritesFolder()) : "Erst ein Bild anklicken, dann merken";
+    status = sheet == null ? saveFavorite(favoritesFolder()) : "Click an image first, then save it as a favorite";
   } else if (key == 'p' || key == 'P') {
     JSONObject look = config.getJSONObject("look");
     int next = 0;
@@ -141,11 +141,11 @@ void runExport() {
   try {
     String name = pendingExport == 'd' ? savePrint(folder)
       : pendingExport == 'a' ? saveProof(folder) : savePreview(folder);
-    status = "Gespeichert in output: " + name;
+    status = "Saved in output: " + name;
   } catch (RuntimeException e) {
-    status = "Export fehlgeschlagen: " + e.getMessage();
+    status = "Export failed: " + e.getMessage();
   } catch (OutOfMemoryError e) {
-    status = "Zu wenig Speicher. In den Processing-Einstellungen den maximalen Speicher auf 2048 MB erhöhen.";
+    status = "Not enough memory. Raise the maximum memory in the Processing preferences to 2048 MB.";
   }
   println(status);
   pendingExport = 0;
@@ -174,7 +174,7 @@ void loadConfig(String path) {
     rebuild();
   } catch (RuntimeException e) {
     // The last valid image stays, the error appears in the status line.
-    status = "Config-Fehler: " + e.getMessage();
+    status = "Config error: " + e.getMessage();
     println(status);
   }
 }
