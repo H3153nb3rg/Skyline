@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "seed": 48213,
+  "print": { "width_mm": 420, "height_mm": 594, "dpi": 360, "formats": ["tiff", "png"], "proof_mm": [190, 277] },
+  "composition": { "horizon": 0.83, "axis": 0.5, "profile": "auto", "disc": "auto" },
+  "city": {
+    "layers": 4,
+    "density": 0.75,
+    "width_range": [0.07, 0.15],
+    "height_range": [0.16, 0.52]
+  },
+  "hero": { "type": "auto", "height": 0.68 },
+  "look": { "palette": "auto", "light": "auto", "haze": 0.6, "vignette": 0.8 },
+  "texture": { "type": "linen", "grain_mm": 0.35, "strength": 0.09 },
+  "label": { "show": false, "text": "auto" },
+  "animation": { "seconds": 12, "hold_seconds": 3, "fps": 30, "height_px": 1920 }
+}
