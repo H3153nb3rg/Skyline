@@ -51,6 +51,8 @@ The parameters are in `Skyline/data/config.json`. Omitted values fall back to de
 | `city.width_range`, `height_range` | building width and height as a fraction of the format, `[min, max]` |
 | `hero.type` | hero building: `auto`, `none`, `tv_tower`, `ring_tower`, `setback_tower` |
 | `hero.height` | height of the hero building as a fraction of the image height |
+| `scene.bridge` | `auto`, `none`, `suspension`, `cable_stayed`, `arch`, `viaduct` |
+| `scene.ferris_wheel`, `ship` | Ferris wheel and ocean liner: `auto`, `none`, `on` |
 | `look.palette` | `auto`, `dessau`, `petrol`, `terracotta`, `night`, `signal_red`, `sage`, `north_sea`, `ochre`, `sorbet`, `sunset`, `forest_night` |
 | `look.light` | light direction: `auto`, `left`, `right` |
 | `look.haze`, `vignette` | strength of the haze and of the edge tint (0 to 1) |
@@ -58,6 +60,10 @@ The parameters are in `Skyline/data/config.json`. Omitted values fall back to de
 | `label.show`, `text` | label on (`true`) or off, custom text or `auto` for an invented city name |
 | `animation.seconds`, `hold_seconds` | duration of the growth and of the still image at the end |
 | `animation.fps`, `height_px` | frame rate and height of the film in pixels |
+
+With `auto`, landmarks appear only in some of the images, and a ship never appears together with a bridge. Set both explicitly to combine them.
+
+![Bridges, Ferris wheel and ocean liner](docs/landmarks.jpg)
 
 ![Six of the eleven palettes, each on the same three cities](docs/palettes.jpg)
 
@@ -69,7 +75,7 @@ The texture looks fainter in the preview than in print, because its grain is sma
 
 ## Animation
 
-The disc appears first, then the layers grow from back to front, and the hero building comes last. The final frame shows the same motif as the print.
+The disc appears first, then the layers grow from back to front, and the hero building comes last. Bridges extend across the water, the ship sails in and the Ferris wheel turns. The final frame shows the same motif as the print.
 
 ![Two skylines growing](docs/growth.jpg)
 

@@ -31,6 +31,7 @@ class City {
   final float waterEnd;             // bottom edge of the water, raised when a label is shown
   final String profile;
   final ArrayList<Layer> layers = new ArrayList<Layer>();
+  final Scene scene;
   Building hero;                    // null if there is no hero building
   float discX, discY, discR = 0;    // radius 0 = no disc
   // Growth of the disc, water bars and lettering, 0..1. Prints always use 1.
@@ -50,6 +51,7 @@ class City {
     buildHero(c.getJSONObject("hero"));
     buildLayers(c.getJSONObject("city"));
     buildDisc(comp.getString("disc"));
+    scene = new Scene(this, c.getJSONObject("scene"));
   }
 
   // Separate random stream per purpose: changing one part leaves all others untouched.

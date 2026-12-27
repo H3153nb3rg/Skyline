@@ -188,6 +188,10 @@ JSONObject resolvedConfig() {
   c.getJSONObject("composition").setString("profile", city.profile);
   c.getJSONObject("composition").setString("disc", city.discR > 0 ? "on" : "none");
   c.getJSONObject("hero").setString("type", city.hero == null ? "none" : city.hero.type);
+  JSONObject scene = c.getJSONObject("scene");
+  scene.setString("bridge", city.scene.bridge);
+  scene.setString("ferris_wheel", city.scene.wheel ? "on" : "none");
+  scene.setString("ship", city.scene.ship ? "on" : "none");
   c.getJSONObject("look").setString("palette", look.paletteName);
   c.getJSONObject("look").setString("light", look.lightFromLeft ? "left" : "right");
   c.getJSONObject("label").setString("text", labelText(city, c.getJSONObject("label")));

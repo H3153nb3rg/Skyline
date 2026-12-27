@@ -10,6 +10,7 @@
     "height_range": [0.16, 0.52]
   },
   "hero": { "type": "auto", "height": 0.68 },
+  "scene": { "bridge": "auto", "ferris_wheel": "auto", "ship": "auto" },
   "look": { "palette": "auto", "light": "auto", "haze": 0.6, "vignette": 0.8 },
   "texture": { "type": "linen", "grain_mm": 0.35, "strength": 0.09 },
   "label": { "show": false, "text": "auto" },

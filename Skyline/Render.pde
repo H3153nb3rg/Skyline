@@ -20,6 +20,7 @@ PGraphics renderCity(City c, JSONObject cfg, float pxPerMm) {
     if (i == last && c.hero != null) {
       drawLit(g, c.hero, c.horizon, look, look.heroColor(), pxPerMm);
     }
+    if (i == last) drawWheel(g, c, look);
     color[] colors = look.layerColors(c, i);
     ArrayList<Building> buildings = c.layers.get(i).buildings;
     for (int n = 0; n < colors.length; n++) {
@@ -28,6 +29,8 @@ PGraphics renderCity(City c, JSONObject cfg, float pxPerMm) {
     if (i < last) drawHaze(g, c, look, c.layers.get(i).depth);
   }
   drawWater(g, c, look, pxPerMm);
+  drawBridge(g, c, look);
+  drawShip(g, c, look);
   if (cfg.getJSONObject("label").getBoolean("show")) {
     drawLabel(g, c, look, cfg.getJSONObject("label"));
   }
@@ -75,6 +78,8 @@ void drawWater(PGraphics g, City c, Look look, float pxPerMm) {
   g.fill(p.water);
   g.rect(0, c.horizon, c.pageW, c.pageH - c.horizon);
   if (c.hero != null) drawReflection(g, c, look, depth);
+  drawBridgeReflection(g, c, look);
+  drawShipReflection(g, c, look);
   Random r = c.rng("water", 0, 0);
   for (int i = 0; i < 4; i++) {
     float w = lerp(0.35f, 0.8f, r.nextFloat()) * c.pageW * c.barGrowth[i];

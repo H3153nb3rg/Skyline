@@ -112,7 +112,11 @@ class Look {
 
   // Dark hero building against a bright sky, the reverse at night.
   color heroColor() {
-    return brightness(palette.sky) < 128 ? palette.paper : palette.ink;
+    return isNight() ? palette.paper : palette.ink;
+  }
+
+  boolean isNight() {
+    return brightness(palette.sky) < 128;
   }
 
   color shade(color c) {

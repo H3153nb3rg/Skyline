@@ -16,6 +16,11 @@ void setProgress(City c, float t) {
   for (int i = 0; i < c.barGrowth.length; i++) {
     c.barGrowth[i] = phase(t, 0.60f + 0.07f * i, 0.16f);
   }
+  // The bridge has a constant pace, the ship slows down as it arrives.
+  c.scene.bridgeGrowth = constrain((t - 0.55f) / 0.30f, 0, 1);
+  c.scene.wheelGrowth = phase(t, 0.42f, 0.20f);
+  c.scene.wheelTurn = (1 - t) * PI;
+  c.scene.shipGrowth = phase(t, 0.55f, 0.43f);
   c.labelGrowth = phase(t, 0.86f, 0.12f);
 }
 

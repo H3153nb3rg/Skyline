@@ -2,7 +2,6 @@
 
 final String[] PROFILES = { "auto", "peak", "valley", "rising", "flat" };
 final String[] HEROES = { "auto", "none", "tv_tower", "ring_tower", "setback_tower" };
-final String[] DISCS = { "auto", "none", "on" };
 
 // German palette names from versions before 0.6, so that older sidecars still open.
 final String[][] OLD_PALETTES = {
@@ -24,6 +23,7 @@ JSONObject defaultConfig() {
     + "\"composition\": { \"horizon\": 0.83, \"axis\": 0.5, \"profile\": \"auto\", \"disc\": \"auto\" },"
     + "\"city\": { \"layers\": 4, \"density\": 0.75, \"width_range\": [0.07, 0.15], \"height_range\": [0.16, 0.52] },"
     + "\"hero\": { \"type\": \"auto\", \"height\": 0.68 },"
+    + "\"scene\": { \"bridge\": \"auto\", \"ferris_wheel\": \"auto\", \"ship\": \"auto\" },"
     + "\"look\": { \"palette\": \"auto\", \"light\": \"auto\", \"haze\": 0.6, \"vignette\": 0.8 },"
     + "\"texture\": { \"type\": \"linen\", \"grain_mm\": 0.35, \"strength\": 0.09 },"
     + "\"label\": { \"show\": false, \"text\": \"auto\" },"
@@ -43,6 +43,11 @@ JSONObject readConfig(String path) {
   // A sidecar holds the complete config under "config".
   if (user.hasKey("config")) {
     user = user.getJSONObject("config");
+    // Sidecars from versions before 0.7 know no landmarks. Leave them out so the image stays the same.
+    if (!user.hasKey("scene")) {
+      user.setJSONObject("scene", parseJSONObject(
+        "{ \"bridge\": \"none\", \"ferris_wheel\": \"none\", \"ship\": \"none\" }"));
+    }
   }
   JSONObject result = defaultConfig();
   merge(result, user, "");
@@ -107,13 +112,16 @@ void validate(JSONObject c) {
   checkRange(c, "composition", "horizon", 0.5f, 0.95f);
   checkRange(c, "composition", "axis", 0.15f, 0.85f);
   checkOption(c, "composition", "profile", PROFILES);
-  checkOption(c, "composition", "disc", DISCS);
+  checkOption(c, "composition", "disc", SWITCHES);
   checkRange(c, "city", "layers", 1, 8);
   checkRange(c, "city", "density", 0, 1);
   checkPair(c, "city", "width_range", 0.02f, 0.5f);
   checkPair(c, "city", "height_range", 0.02f, 0.8f);
   checkOption(c, "hero", "type", HEROES);
   checkRange(c, "hero", "height", 0.2f, 0.8f);
+  checkOption(c, "scene", "bridge", BRIDGES);
+  checkOption(c, "scene", "ferris_wheel", SWITCHES);
+  checkOption(c, "scene", "ship", SWITCHES);
   checkOption(c, "look", "palette", PALETTES);
   checkOption(c, "look", "light", LIGHTS);
   checkRange(c, "look", "haze", 0, 1);
