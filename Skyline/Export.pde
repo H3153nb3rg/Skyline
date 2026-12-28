@@ -192,6 +192,8 @@ JSONObject resolvedConfig() {
   scene.setString("bridge", city.scene.bridge);
   scene.setString("ferris_wheel", city.scene.wheel ? "on" : "none");
   scene.setString("ship", city.scene.ship ? "on" : "none");
+  scene.setString("sky", city.air.object);
+  scene.setString("clouds", city.air.clouds.isEmpty() ? "none" : "on");
   c.getJSONObject("look").setString("palette", look.paletteName);
   c.getJSONObject("look").setString("light", look.lightFromLeft ? "left" : "right");
   c.getJSONObject("label").setString("text", labelText(city, c.getJSONObject("label")));

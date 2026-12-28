@@ -115,6 +115,18 @@ class Look {
     return isNight() ? palette.paper : palette.ink;
   }
 
+  // Accent that stands out against the sky, starting the search at position "start", 0..1.
+  color contrastAccent(float start) {
+    int n = palette.accents.length;
+    int first = min(n - 1, floor(start * n));
+    for (int i = 0; i < n; i++) {
+      color a = palette.accents[(first + i) % n];
+      float d = dist(red(a), green(a), blue(a), red(palette.sky), green(palette.sky), blue(palette.sky));
+      if (d > 130) return a;
+    }
+    return heroColor();
+  }
+
   boolean isNight() {
     return brightness(palette.sky) < 128;
   }

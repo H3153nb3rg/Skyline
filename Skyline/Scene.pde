@@ -16,10 +16,10 @@ class Scene {
   float bridgeGrowth = 1, wheelGrowth = 1, shipGrowth = 1;
   float wheelTurn = 0;              // rotation in radians, 0 in prints
 
-  Scene(City c, JSONObject o) {
+  Scene(City c, JSONObject o, float chance) {
     Random r = c.rng("bridge", 0, 0);
     // Chance is always drawn, so that a fixed choice does not shift the variation.
-    boolean wanted = r.nextFloat() < 0.35f;
+    boolean wanted = r.nextFloat() < chance;
     String type = c.pick(o.getString("bridge"), BRIDGES, 2, r);
     bridge = o.getString("bridge").equals("auto") && !wanted ? "none" : type;
     Random v = c.rng("bridge-shape", 0, 0);
@@ -28,7 +28,7 @@ class Scene {
     bridgeBright = v.nextFloat() < 0.6f;
 
     Random w = c.rng("wheel", 0, 0);
-    wheel = isOn(o.getString("ferris_wheel"), w.nextFloat() < 0.3f);
+    wheel = isOn(o.getString("ferris_wheel"), w.nextFloat() < chance);
     // Opposite the disc, clear of the hero building.
     float side = w.nextBoolean() ? 1 : -1;
     if (c.discR > 0) side = c.discX > c.axis ? -1 : 1;
@@ -38,15 +38,15 @@ class Scene {
 
     Random s = c.rng("ship", 0, 0);
     // By default a ship only appears without a bridge, to keep the waterfront calm.
-    ship = isOn(o.getString("ship"), s.nextFloat() < 0.45f && bridge.equals("none"));
+    ship = isOn(o.getString("ship"), s.nextFloat() < chance && bridge.equals("none"));
     shipL = lerp(0.5f, 0.64f, s.nextFloat()) * c.pageW;
     shipX = lerp(0.05f, 0.95f, s.nextFloat()) * (c.pageW - shipL);
     shipFlip = s.nextBoolean();
     funnels = 2 + s.nextInt(3);
   }
 
-  private boolean isOn(String value, boolean chance) {
-    return value.equals("on") || (value.equals("auto") && chance);
+  private boolean isOn(String value, boolean wanted) {
+    return value.equals("on") || (value.equals("auto") && wanted);
   }
 }
 

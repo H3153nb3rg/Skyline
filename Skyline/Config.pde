@@ -23,7 +23,8 @@ JSONObject defaultConfig() {
     + "\"composition\": { \"horizon\": 0.83, \"axis\": 0.5, \"profile\": \"auto\", \"disc\": \"auto\" },"
     + "\"city\": { \"layers\": 4, \"density\": 0.75, \"width_range\": [0.07, 0.15], \"height_range\": [0.16, 0.52] },"
     + "\"hero\": { \"type\": \"auto\", \"height\": 0.68 },"
-    + "\"scene\": { \"bridge\": \"auto\", \"ferris_wheel\": \"auto\", \"ship\": \"auto\" },"
+    + "\"scene\": { \"bridge\": \"auto\", \"ferris_wheel\": \"auto\", \"ship\": \"auto\","
+    + " \"sky\": \"auto\", \"clouds\": \"auto\", \"chance\": 0.12 },"
     + "\"look\": { \"palette\": \"auto\", \"light\": \"auto\", \"haze\": 0.6, \"vignette\": 0.8 },"
     + "\"texture\": { \"type\": \"linen\", \"grain_mm\": 0.35, \"strength\": 0.09 },"
     + "\"label\": { \"show\": false, \"text\": \"auto\" },"
@@ -43,10 +44,11 @@ JSONObject readConfig(String path) {
   // A sidecar holds the complete config under "config".
   if (user.hasKey("config")) {
     user = user.getJSONObject("config");
-    // Sidecars from versions before 0.7 know no landmarks. Leave them out so the image stays the same.
-    if (!user.hasKey("scene")) {
-      user.setJSONObject("scene", parseJSONObject(
-        "{ \"bridge\": \"none\", \"ferris_wheel\": \"none\", \"ship\": \"none\" }"));
+    // Older sidecars do not know every extra. Leave the missing ones out so the image stays the same.
+    if (!user.hasKey("scene")) user.setJSONObject("scene", new JSONObject());
+    JSONObject scene = user.getJSONObject("scene");
+    for (String name : new String[] { "bridge", "ferris_wheel", "ship", "sky", "clouds" }) {
+      if (!scene.hasKey(name)) scene.setString(name, "none");
     }
   }
   JSONObject result = defaultConfig();
@@ -122,6 +124,9 @@ void validate(JSONObject c) {
   checkOption(c, "scene", "bridge", BRIDGES);
   checkOption(c, "scene", "ferris_wheel", SWITCHES);
   checkOption(c, "scene", "ship", SWITCHES);
+  checkOption(c, "scene", "sky", SKIES);
+  checkOption(c, "scene", "clouds", SWITCHES);
+  checkRange(c, "scene", "chance", 0, 1);
   checkOption(c, "look", "palette", PALETTES);
   checkOption(c, "look", "light", LIGHTS);
   checkRange(c, "look", "haze", 0, 1);

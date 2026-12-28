@@ -21,6 +21,8 @@ void setProgress(City c, float t) {
   c.scene.wheelGrowth = phase(t, 0.42f, 0.20f);
   c.scene.wheelTurn = (1 - t) * PI;
   c.scene.shipGrowth = phase(t, 0.55f, 0.43f);
+  c.air.cloudGrowth = phase(t, 0.04f, 0.40f);
+  c.air.growth = phase(t, 0.50f, 0.48f);
   c.labelGrowth = phase(t, 0.86f, 0.12f);
 }
 

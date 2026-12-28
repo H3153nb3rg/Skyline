@@ -14,6 +14,7 @@ PGraphics renderCity(City c, JSONObject cfg, float pxPerMm) {
   g.noStroke();
   g.scale(pxPerMm);
   drawSky(g, c, look, cfg.getJSONObject("look").getFloat("vignette"));
+  drawAir(g, c, look);
   int last = c.layers.size() - 1;
   for (int i = 0; i <= last; i++) {
     // The hero building stands directly behind the front layer.
