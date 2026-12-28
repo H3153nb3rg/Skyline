@@ -229,8 +229,8 @@ float cableHeight(float x, float left, float right, float top, float low, Bridge
 }
 
 // Side span: rises from the anchorage to the tower, slightly slack.
-float sagging(float t, float from, float to) {
-  return from + (to - from) * (0.55f * t + 0.45f * t * t);
+float sagging(float t, float start, float end) {
+  return start + (end - start) * (0.55f * t + 0.45f * t * t);
 }
 
 void drawCableStayed(PGraphics g, City c, Look look, BridgeSize b, color tone) {

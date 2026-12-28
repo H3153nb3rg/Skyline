@@ -185,12 +185,12 @@ void drawAirship(PGraphics g, City c, Look look) {
 }
 
 // Part of the envelope between two heights, -1 = top and 1 = bottom.
-void airshipBand(PGraphics g, float from, float to, color tone) {
+void airshipBand(PGraphics g, float start, float end, color tone) {
   g.fill(tone);
   g.beginShape();
   for (int side = 1; side >= -1; side -= 2) {
     for (int i = 0; i <= 60; i++) {
-      float v = side == 1 ? lerp(from, to, i / 60.0f) : lerp(to, from, i / 60.0f);
+      float v = side == 1 ? lerp(start, end, i / 60.0f) : lerp(end, start, i / 60.0f);
       float w = sqrt(max(0, 1 - v * v));
       // Blunt nose in front, slender tail behind.
       g.vertex(side == 1 ? 0.06f + 0.44f * w : 0.06f - 0.56f * w, v * 0.125f);
@@ -233,16 +233,16 @@ void drawBalloon(PGraphics g, City c, Look look) {
   g.popMatrix();
 }
 
-void balloonGore(PGraphics g, float from, float to, color tone) {
+void balloonGore(PGraphics g, float start, float end, color tone) {
   g.fill(tone);
   g.beginShape();
   for (int i = 0; i <= 80; i++) {
     float y = lerp(-1, 1.28f, i / 80.0f);
-    g.vertex(from * balloonWidth(y), y);
+    g.vertex(start * balloonWidth(y), y);
   }
   for (int i = 80; i >= 0; i--) {
     float y = lerp(-1, 1.28f, i / 80.0f);
-    g.vertex(to * balloonWidth(y), y);
+    g.vertex(end * balloonWidth(y), y);
   }
   g.endShape(CLOSE);
 }
