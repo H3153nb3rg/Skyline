@@ -51,6 +51,10 @@ class GrowthShow {
     loop();
   }
 
+  boolean isFilm() {
+    return folder != null;
+  }
+
   void step() {
     try {
       if (folder == null) {

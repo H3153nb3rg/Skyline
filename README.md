@@ -9,9 +9,21 @@ Every image is defined by a JSON config and a seed. Each export comes with a JSO
 ## Getting started
 
 1. Install [Processing 4](https://processing.org/download).
-2. Open `Skyline/Skyline.pde` and run it.
+2. Open `Skyline/Skyline.pde` and run it. No additional libraries are needed.
 
 Print files need more memory than previews. If the sketch reports too little memory, raise the maximum memory in the Processing preferences to 2048 MB. Exporting a video requires [ffmpeg](https://ffmpeg.org) on the system path. Without it, the sketch saves the individual frames.
+
+## Settings window
+
+A second window next to the sketch holds all settings. Changes show in the preview right away.
+
+![Preview and settings window](docs/settings.jpg)
+
+- **Save as startup** writes the current settings to `Skyline/data/config.json`, which loads on the next start. The previous file is kept as `config.previous.json`.
+- **Load startup** goes back to those settings, **Defaults** goes back to the built-in ones.
+- While a print file or film is being saved, the settings are locked. A film can be canceled.
+
+Press G to hide or show the window.
 
 ## Keys
 
@@ -31,12 +43,13 @@ Print files need more memory than previews. If the sketch reports too little mem
 | F | save the growing skyline as a film |
 | R | reload the config after editing it |
 | O | open another config or a sidecar |
+| G | show or hide the settings window |
 
 Exports go to `Skyline/output/`, favorites to `Skyline/output/favorites/`. Existing files are never overwritten.
 
 ## Config
 
-The parameters are in `Skyline/data/config.json`. Omitted values fall back to defaults. With `auto`, the seed decides. Sidecars always store the choice that was made instead of `auto`.
+The settings window covers every parameter. They can also be edited by hand in `Skyline/data/config.json`. Omitted values fall back to defaults. With `auto`, the seed decides. Sidecars always store the choice that was made instead of `auto`.
 
 | Parameter | Values |
 | --- | --- |

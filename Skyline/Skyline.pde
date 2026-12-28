@@ -5,14 +5,14 @@
 //          K contact sheet   M save favorite   V show favorites   click picks an image
 //          P next palette   B label on/off   W play growth
 //          S preview   D print file   A proof crop   F save film
-//          R reload config   O open a config or sidecar
+//          R reload config   O open a config or sidecar   G settings window
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Random;
 
-final String GENERATOR_VERSION = "0.8.1";
+final String GENERATOR_VERSION = "0.9.0";
 
 String configPath;
 JSONObject config;
@@ -38,6 +38,12 @@ void setup() {
 }
 
 void draw() {
+  applySettingsInput();
+  drawWindow();
+  updateSettingsWindow();
+}
+
+void drawWindow() {
   background(70);
   if (city == null) {
     drawStatus();
@@ -80,26 +86,35 @@ void keyPressed() {
     redraw();
     return;
   }
-  if (key == 'r' || key == 'R') {
+  if (key == CODED) {
+    if (city != null && keyCode == LEFT) browse(-1);
+    if (city != null && keyCode == RIGHT) browse(1);
+  } else {
+    keyCommand(Character.toLowerCase(key));
+  }
+  redraw();
+}
+
+// Shared by the keyboard and the buttons in the settings window.
+void keyCommand(char k) {
+  if (k == 'r') {
     loadConfig(configPath);
-  } else if (key == 'o' || key == 'O') {
+  } else if (k == 'g') {
+    if (settingsWindow != null) settingsWindow.toggle();
+  } else if (k == 'o') {
     selectInput("Open a config or sidecar", "configSelected");
   } else if (city == null) {
     return;
-  } else if (key == ' ') {
+  } else if (k == ' ') {
     setSeed(new Random().nextInt(1000000));
-  } else if (key == CODED && keyCode == LEFT) {
-    browse(-1);
-  } else if (key == CODED && keyCode == RIGHT) {
-    browse(1);
-  } else if (key == 'k' || key == 'K') {
+  } else if (k == 'k') {
     sheet = sheet == null ? new Sheet(seedConfigs(config.getInt("seed")), false) : null;
     status = "";
-  } else if (key == 'v' || key == 'V') {
+  } else if (k == 'v') {
     openFavorites();
-  } else if (key == 'm' || key == 'M') {
+  } else if (k == 'm') {
     status = sheet == null ? saveFavorite(favoritesFolder()) : "Click an image first, then save it as a favorite";
-  } else if (key == 'p' || key == 'P') {
+  } else if (k == 'p') {
     JSONObject look = config.getJSONObject("look");
     int next = 0;
     for (int i = 0; i < PALETTES.length; i++) {
@@ -109,25 +124,24 @@ void keyPressed() {
     status = "Palette " + PALETTES[next];
     rebuild();
     refreshSheet();
-  } else if (key == 'b' || key == 'B') {
+  } else if (k == 'b') {
     JSONObject label = config.getJSONObject("label");
     label.setBoolean("show", !label.getBoolean("show"));
     rebuild();
     refreshSheet();
-  } else if (key == 's' || key == 'S') {
+  } else if (k == 's') {
     startExport('s');
-  } else if (key == 'd' || key == 'D') {
+  } else if (k == 'd') {
     startExport('d');
-  } else if (key == 'a' || key == 'A') {
+  } else if (k == 'a') {
     startExport('a');
-  } else if (key == 'w' || key == 'W') {
+  } else if (k == 'w') {
     sheet = null;
     show = new GrowthShow(null);
-  } else if (key == 'f' || key == 'F') {
+  } else if (k == 'f') {
     sheet = null;
     show = new GrowthShow(sketchPath("output"));
   }
-  redraw();
 }
 
 // Shows the message first and exports afterwards, because the export blocks the window.
